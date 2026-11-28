@@ -11,7 +11,6 @@ lto = true
 
 [dependencies]
 # needed for the conversion and icalendar
-chrono = { version = "*" }
 clap = { version = "*", features = ["derive"] }
 icalendar = { version = "*" }
 axum = { version = "*", default-features = false, features = ["http1", "tokio"] }
