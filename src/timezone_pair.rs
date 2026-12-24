@@ -16,7 +16,8 @@ pub struct TimezonePair {
     tzs: [Tz; 2],
 }
 
-fn parse_tz(paths: Vec<&str>) -> Option<TimezonePair> {
+fn parse_tz(timezone_str: &str) -> Option<TimezonePair> {
+    let paths: Vec<&str> = timezone_str.split('/').collect();
     let mut prefix = String::from("");
     let mut res = Vec::new();
 
@@ -100,7 +101,7 @@ impl TryFrom<String> for TimezonePair {
 impl TryFrom<&str> for TimezonePair {
     type Error = &'static str;
     fn try_from(value: &str) -> Result<Self, Self::Error> {
-        parse_tz(value.split('/').collect()).ok_or("Invalid string")
+        parse_tz(value).ok_or("Invalid string")
     }
 }
 
@@ -108,7 +109,7 @@ impl core::str::FromStr for TimezonePair {
     type Err = &'static str;
 
     fn from_str(value: &str) -> Result<Self, Self::Err> {
-        parse_tz(value.split('/').collect()).ok_or("Invalid string")
+        parse_tz(value).ok_or("Invalid string")
     }
 }
 
@@ -143,7 +144,7 @@ mod test {
             "Asia/Tokyo/Europe/Berlin///",
             "//Asia/Tokyo/Europe/Berlin",
         ] {
-            let r = parse_tz(testcase.split('/').collect());
+            let r = parse_tz(testcase);
             assert_eq!(r, None);
         }
 
