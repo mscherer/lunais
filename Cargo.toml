@@ -12,7 +12,7 @@ lto = true
 [dependencies]
 # needed for the conversion and icalendar
 clap = { version = "*", features = ["derive"] }
-icalendar = { version = "*" }
+icalendar = { version = "0.18.0-rc.1" }
 axum = { version = "*", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "*", default-features = false, features = ["macros", "rt", "net"] }
 askama = { version = "*", default-features = false, features = ["derive", "alloc"] }
@@ -23,4 +23,3 @@ axum-response-cache = { version = "*", default-features = false, features= ["axu
 serde_json = { version = "*", default-features = false, features = ["alloc", "std"] }
 serde = { version = "*", default-features = false, features = ["derive"] }
 jiff = { version = "*", default-features = false, features = ["serde", "std", "tzdb-zoneinfo"] }
-jiff-chrono-conversions = { version = "*", default-features = false, features = ["chrono-04", "jiff-10"] }
