@@ -549,9 +549,9 @@ dependencies = [
 
 [[package]]
 name = "icalendar"
-version = "0.17.20"
+version = "0.17.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "856b181c53f41c6048faf0fbfa814b622feb74b09ef80c8d71306abee2f6e90d"
+checksum = "f9842ad36d7ac89f596ddfd235f005465f95e58bab58edd1734ee77ca6c25585"
 dependencies = [
  "chrono",
  "iso8601",
